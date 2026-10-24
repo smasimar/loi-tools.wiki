@@ -43,9 +43,11 @@ room (stairs, a drop):
 
 1. Take the records whose shape his position falls inside (this tells Castle Entrance room 1's
    floors apart).
-2. Among stacked records, go by his height: the room's first record is at y = 0, and each floor
-   is about 2200 units higher (y is negative up; Ghostly Theatre room 16 measures 0 to −800 on
-   its lower level and −2200 to −3200 on the upper one).
+2. Among stacked records, go by his height (y is negative up): the lower floor is at y = 0, and
+   he's on the upper floor once he's above the room's switch height. The default is −1100: in
+   Ghostly Theatre rooms 8 and 16 the lower level measures 0 to −800 and the upper −2200 to
+   −3200. Castle Entrance room 0 is a spiral staircase from 0 (B1F) up to −7600 (1F), and the
+   in-game map switches floors at about −3630, so that room has its own switch height.
 
 No memory value holding the current floor turned up: snapshots on both levels, with the map
 screen open and closed, found nothing that follows the floor across rooms. The map screen most
