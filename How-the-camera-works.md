@@ -1,0 +1,45 @@
+How the free third-person camera takes over the camera in Castlevania: Lament of Innocence (SLUS-20733), and what it changes in the game while it runs.
+
+## Taking over the camera
+
+- `0x792880` points to the active camera struct (`0x792890` during gameplay). The tool copies that
+  struct to free RAM (`0x1F80000`) and points `0x792880` at the copy. It then writes an orbit eye
+  and look-at each tick, and the game builds the view from them. Nothing races the game, so there
+  is no jitter.
+- The orbit pivots on Leon's actor position (`0xB63430`) plus 300 units of head height, because
+  the game's follow logic stops while the pointer is redirected.
+- **Map and menus:** `SetActiveCamera` (`0x65C018`) is patched so the game's "back to gameplay
+  camera" call selects the free camera directly. The orbit resumes where it was when a menu closes.
+- **Cutscenes and doors:** if the pointer moves to another camera (cutscene, event), the tool
+  steps aside and takes over again when the gameplay camera returns. After a handover or a door,
+  it swings behind Leon.
+
+## The right stick
+
+- The two loads that fetch rx/ry for `FillPlayerInput` (`0x416438`) are patched to the centred
+  value 0x80, and R3 (`0x0400`) is masked out of the held buttons it passes on (`0x4164DC`), so the
+  game never sees the right stick or R3.
+- The patch is lifted while the map screen or Start menu is open (flag `0x738EAC`), and while L1
+  (Orb menu) or L2 (Relic menu) is held. The camera ignores the stick while L1 or L2 is held.
+- The real stick and buttons are read from libpad's buffers, which are found by signature at
+  startup.
+
+Quitting restores the original instructions and camera pointer. If the tool was killed without
+its clean-up, `python tools/restore_game.py` does the same.
+
+## Memory addresses (SLUS-20733)
+
+| Address | Type | Meaning |
+|---|---|---|
+| `0x792880` | u32 | active camera pointer |
+| `0x792890` | 0x1A0 B | gameplay camera struct (`loitools/camera/addrs.py` lists the offsets) |
+| `0x1F80000` | 0x1A0 B | free RAM the tool copies the camera struct to |
+| `0xB63430` | f32×3 | Leon's position |
+| `0xB63474` | f32 | Leon's facing, radians |
+| `0x738EAC` | u32 | non-zero while the map screen or Start menu is open |
+
+| Code | Patch |
+|---|---|
+| `0x4165B8`, `0x4165D4` | `lbu` of ry / rx → `addiu …, zero, 0x80` (stick centred) |
+| `0x4164DC` | `andi a1, s7, 0xffff` → `andi a1, s7, 0xfbff` (R3 masked) |
+| `0x65C018` | `SetActiveCamera`, rewritten so camera 0 selects `0x1F80000` |
