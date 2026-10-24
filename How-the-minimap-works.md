@@ -18,6 +18,10 @@ a **map model** (type 14). They're decoded once into `data/gamemap/`.
   and a triangle-strip index list (`index = value/4 − 1`, bit 15 = "don't draw").
 - Most areas store the room shapes already placed on the map. Anti-Soul Mysteries Lab stores
   them in room coordinates, and they're placed by origin and rotation.
+- A room that spans two floors has **one record per floor**, with the same area id and room
+  number: Ghostly Theatre rooms 8 and 16, Garden room 50, and Castle Entrance rooms 0 and 1 (area 6).
+  Most are stacked (the same shape and placement on both floors); Castle Entrance room 1 is placed
+  differently on each floor. The records carry no height (the origin's y is always 0).
 
 ## The player
 
@@ -32,6 +36,24 @@ placed on the map with `origin + R(rotation) · local · 1.6`.
 - **Room changes:** the room number switches about 1.3 s before the position does. The arrow
   holds its last position and facing until the new position arrives.
 
+## Rooms on two floors
+
+The minimap shows the floor Leon is on, and switches the moment he goes up or down inside such a
+room (stairs, a drop):
+
+1. Take the records whose shape his position falls inside (this tells Castle Entrance room 1's
+   floors apart).
+2. Among stacked records, go by his height: the room's first record is at y = 0, and each floor
+   is about 2200 units higher (y is negative up; Ghostly Theatre room 16 measures 0 to −800 on
+   its lower level and −2200 to −3200 on the upper one).
+
+No memory value holding the current floor turned up: snapshots on both levels, with the map
+screen open and closed, found nothing that follows the floor across rooms. The map screen most
+likely works the floor out when it opens.
+
+The floor is shown on the line under the minimap, named like the in-game map: floor 0 = 1F,
+1 = 2F, −1 = B1F.
+
 ## Explored rooms
 
 The game state holds one 12-byte record per room, area after area; byte +0 is non-zero once the
@@ -45,7 +67,7 @@ room is explored. The memory card save uses the same layout.
 | `0x738E96` | u8 | room number within the area |
 | `0x734E12` | u8 | 1 while the map or pause menu is open (the minimap hides) |
 | `0x738EAC` | u32 | non-zero while the map screen, Start menu or shop is open (the minimap hides) |
-| `0xB63430` | f32×3 | Leon's position (room coordinates); the camera system mirrors it at `0x792A30` |
+| `0xB63430` | f32×3 | Leon's position (room coordinates; y is height, negative up); the camera system mirrors it at `0x792A30` |
 | `0xB63474` | f32 | Leon's facing, radians (room coordinates); mirrored at `0x792A54` |
 | `0x8060B8` | u32 | pointer to the last loaded save copy; the live game state is 0x4690 bytes before it |
 | live state + `0xF44` | 12 B × room | per-room records, area after area (74, 55, 57, 65, 4, 55, 6, 10, 58 rooms); byte +0 ≠ 0 = explored |
