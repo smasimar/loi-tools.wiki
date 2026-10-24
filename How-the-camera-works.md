@@ -11,8 +11,13 @@ How the free third-person camera takes over the camera in Castlevania: Lament of
 - **Map and menus:** `SetActiveCamera` (`0x65C018`) is patched so the game's "back to gameplay
   camera" call selects the free camera directly. The orbit resumes where it was when a menu closes.
 - **Cutscenes and doors:** if the pointer moves to another camera (cutscene, event), the tool
-  steps aside and takes over again when the gameplay camera returns. After a handover or a door,
-  it swings behind Leon.
+  steps aside and takes over again when the gameplay camera returns. Some cutscenes don't switch
+  cameras but take over the active one (the tool's copy): they clear its "following Leon" byte
+  (`+0x190`) and set a camera mode at `+0x3E0`. While `+0x190` is 0 the tool leaves the camera to
+  the cutscene. After a handover or a door, it swings behind Leon.
+- **Camera mode:** a non-zero `+0x3E0` makes the game build the eye from the distance, pitch and
+  yaw at `+0x18`/`+0x20`/`+0x24` and stop building the view from the eye. Camera structs are
+  0x3F0 bytes long, so the tool clears the whole copy when it takes over and holds `+0x3E0` at 0.
 
 ## The right stick
 
@@ -33,7 +38,9 @@ its clean-up, `python tools/restore_game.py` does the same.
 |---|---|---|
 | `0x792880` | u32 | active camera pointer |
 | `0x792890` | 0x1A0 B | gameplay camera struct (`loitools/camera/addrs.py` lists the offsets) |
-| `0x1F80000` | 0x1A0 B | free RAM the tool copies the camera struct to |
+| `0x1F80000` | 0x3F0 B | free RAM the tool copies the camera struct to |
+| camera + `0x190` | u8 | 1 while the camera follows Leon; 0 while a cutscene drives it |
+| camera + `0x3E0` | u32 | camera mode; must stay 0 on the free camera |
 | `0xB63430` | f32×3 | Leon's position |
 | `0xB63474` | f32 | Leon's facing, radians |
 | `0x738EAC` | u32 | non-zero while the map screen, Start menu or shop is open |
