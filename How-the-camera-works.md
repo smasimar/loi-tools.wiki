@@ -19,7 +19,7 @@ How the free third-person camera takes over the camera in Castlevania: Lament of
 - The two loads that fetch rx/ry for `FillPlayerInput` (`0x416438`) are patched to the centred
   value 0x80, and R3 (`0x0400`) is masked out of the held buttons it passes on (`0x4164DC`), so the
   game never sees the right stick or R3.
-- The patch is lifted while the map screen or Start menu is open (flag `0x738EAC`), and while L1
+- The patch is lifted while the map screen, Start menu or shop is open (flag `0x738EAC`), and while L1
   (Orb menu) or L2 (Relic menu) is held. The camera ignores the stick while L1 or L2 is held.
 - The real stick and buttons are read from libpad's buffers, which are found by signature at
   startup.
@@ -36,7 +36,7 @@ its clean-up, `python tools/restore_game.py` does the same.
 | `0x1F80000` | 0x1A0 B | free RAM the tool copies the camera struct to |
 | `0xB63430` | f32×3 | Leon's position |
 | `0xB63474` | f32 | Leon's facing, radians |
-| `0x738EAC` | u32 | non-zero while the map screen or Start menu is open |
+| `0x738EAC` | u32 | non-zero while the map screen, Start menu or shop is open |
 
 | Code | Patch |
 |---|---|

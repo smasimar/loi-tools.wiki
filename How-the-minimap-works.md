@@ -44,6 +44,7 @@ room is explored. The memory card save uses the same layout.
 | `0x738E94` | u8 | game area id: 0 HoSR, 1 Anti-Soul Lab, 2 Dark Palace, 3 Garden, 4/6/7 Castle Entrance parts, 5 Pagoda, 8 Theatre |
 | `0x738E96` | u8 | room number within the area |
 | `0x734E12` | u8 | 1 while the map or pause menu is open (the minimap hides) |
+| `0x738EAC` | u32 | non-zero while the map screen, Start menu or shop is open (the minimap hides) |
 | `0xB63430` | f32×3 | Leon's position (room coordinates); the camera system mirrors it at `0x792A30` |
 | `0xB63474` | f32 | Leon's facing, radians (room coordinates); mirrored at `0x792A54` |
 | `0x8060B8` | u32 | pointer to the last loaded save copy; the live game state is 0x4690 bytes before it |
