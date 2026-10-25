@@ -37,7 +37,8 @@ The three icon groups of the room table are drawn on top of the rooms:
   minimap draws a red bar across the corridor instead: centred on the keyhole, as long as it, and
   turned along whichever of the room's axes is narrower there. It's hidden once the room behind
   the door (the nearest other room of the floor) is explored, as the in-game map drops the
-  keyhole once the door is open.
+  keyhole once the door is open. The skull marking Castle Entrance room 2's sealed boss door is
+  stored with the labels (one shape of 71 triangles); it's shown as a locked door too.
 - **Floor-change labels** are text plus one arrow triangle between the exit and the text (the
   only triangle sharing no corner with another). The minimap draws just the arrow, purple with a
   white outline, a little bigger and moved slightly past the exit. Nodes without that layout
