@@ -46,8 +46,10 @@ room (stairs, a drop):
 2. Among stacked records, go by his height (y is negative up): the lower floor is at y = 0, and
    he's on the upper floor once he's above the room's switch height. The default is −1100: in
    Ghostly Theatre rooms 8 and 16 the lower level measures 0 to −800 and the upper −2200 to
-   −3200. Castle Entrance room 0 is a spiral staircase from 0 (B1F) up to −7600 (1F), and the
-   in-game map switches floors at about −3630, so that room has its own switch height.
+   −3200. Castle Entrance rooms 0 and 1 are spiral staircases, from 0 (B1F) up to −7600 (1F)
+   and from 0 (B2F) up to −7530 (B1F); the in-game map switches floors at about −3630 and −3810,
+   so those rooms have their own switch heights. On room 1's staircase Leon is inside both
+   records' shapes the whole way, so the height decides there too.
 
 No memory value holding the current floor turned up: snapshots on both levels, with the map
 screen open and closed, found nothing that follows the floor across rooms. The map screen most
