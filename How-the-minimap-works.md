@@ -11,7 +11,9 @@ a **map model** (type 14). They're decoded once into `data/gamemap/`.
   - `+0x01` room number
   - `+0x02` floor (signed)
   - `+0x08` flags (low bits 2/3 = save/warp room)
-  - `+0x1A`/`+0x1E` outline/fill node ids
+  - `+0x10`–`+0x18` node counts (u16 each) for five node groups, whose ids (4 bytes each)
+    follow: `+0x1A` outline, `+0x1E` fill, `+0x22` sub-weapon spots, `+0x26` locked doors,
+    `+0x2A` labels (floor-change labels, the "S" start point and a few small marks)
   - `+0x40` room origin and, at `+0x4C`, rotation in radians
   - `+0x50` scale
 - **Map model:** PS2 VIF packet data. Each node has a vertex pool (int32 x/y/z, map units ×16)
@@ -22,6 +24,31 @@ a **map model** (type 14). They're decoded once into `data/gamemap/`.
   number: Ghostly Theatre rooms 8 and 16, Garden room 50, and Castle Entrance rooms 0 and 1 (area 6).
   Most are stacked (the same shape and placement on both floors); Castle Entrance room 1 is placed
   differently on each floor. The records carry no height (the origin's y is always 0).
+
+## Map markers
+
+The three icon groups of the room table are drawn on top of the rooms:
+
+- **Sub-weapon spots** are circles (a yellow disc on the minimap). Which sub-weapon lies there is
+  game state, not map data, so the minimap shows a generic marker. One node can hold several
+  spots (a Pagoda corridor has five).
+- **Locked doors** are a keyhole whose colour (the key needed) comes from the map texture. The
+  minimap draws a red bar across the corridor instead: centred on the keyhole, as long as it, and
+  turned along whichever of the room's axes is narrower there. It's hidden once the room behind
+  the door (the nearest other room of the floor) is explored, as the in-game map drops the
+  keyhole once the door is open.
+- **Floor-change labels** are text plus one arrow triangle between the exit and the text (the
+  only triangle sharing no corner with another). The minimap draws just the arrow, purple with a
+  white outline, a little bigger and moved slightly past the exit. Nodes without that layout
+  (the "S" start point, small marks) are drawn white where they are.
+
+In the maps stored already placed, the icon shapes sit at their final positions. **Anti-Soul
+Mysteries Lab** stores them as upright glyphs centred on (0, 0) with no position anywhere (not in
+the record or the node headers), so they're placed by rules matched against the in-game map:
+spots at positions measured from in-game screenshots (on the corridor walls, likely where the
+candelabras are; the room's centre where none was measured), the "S" at the room's centre, a
+floor-change arrow on the room's outermost point in its direction (the exit), and the locked
+door at the end of its room farthest from the origin.
 
 ## The player
 
