@@ -10,7 +10,8 @@ a **map model** (type 14). They're decoded once into `data/gamemap/`.
   - `+0x00` game area id
   - `+0x01` room number
   - `+0x02` floor (signed)
-  - `+0x08` flags (low bits 2/3 = save/warp room)
+  - `+0x08` flags (low bits 2/3 = save/warp room; bit 7 = not drawn on the map, only House of
+    Sacred Remains room 0, a round room laid over room 72)
   - `+0x10`–`+0x18` node counts (u16 each) for five node groups, whose ids (4 bytes each)
     follow: `+0x1A` outline, `+0x1E` fill, `+0x22` sub-weapon spots, `+0x26` locked doors,
     `+0x2A` labels (floor-change labels, the "S" start point and a few small marks)
