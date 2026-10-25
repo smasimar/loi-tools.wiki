@@ -72,7 +72,7 @@ room is explored. The memory card save uses the same layout.
 | `0xB63430` | f32×3 | Leon's position (room coordinates; y is height, negative up); the camera system mirrors it at `0x792A30` |
 | `0xB63474` | f32 | Leon's facing, radians (room coordinates); mirrored at `0x792A54` |
 | `0x8060B8` | u32 | pointer to the last loaded save copy; the live game state is 0x4690 bytes before it |
-| live state + `0xF44` | 12 B × room | per-room records, area after area (74, 55, 57, 65, 4, 55, 6, 10, 58 rooms); byte +0 ≠ 0 = explored |
+| live state + `0xF44` | 12 B × room | per-room records, area after area (74, 55, 57, 65, 10, 49, 6, 10, 58 records; area 4 keeps 10 though its map has rooms 0–3); byte +0 ≠ 0 = explored |
 
 The memory card save (`BASLUS-20733cvps2us`) holds the same per-room records; its slots are
 0x21D0 bytes apart.
