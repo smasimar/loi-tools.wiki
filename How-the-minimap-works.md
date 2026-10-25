@@ -64,6 +64,8 @@ placed on the map with `origin + R(rotation) · local · 1.6`.
   clearly puts you outside the room while another quarter turn clearly fits, it switches to that one.
 - **Room changes:** the room number switches about 1.3 s before the position does. The arrow
   holds its last position and facing until the new position arrives.
+- **Rooms without a map:** a few rooms aren't in the map data (e.g. the final boss arena, area 5
+  room 41); the minimap hides there.
 
 ## Rooms on two floors
 
