@@ -8,6 +8,11 @@ How the free third-person camera takes over the camera in Castlevania: Lament of
   is no jitter.
 - The orbit pivots on Leon's actor position (`0xB63430`) plus 300 units of head height, because
   the game's follow logic stops while the pointer is redirected.
+- **Frame-locked updates:** the tool polls at 240 Hz but only moves the camera when the game's
+  frame counter (`0x736370`, +1 per frame) changes, by that many 1/60 s steps. The game draws each
+  frame with the last camera written, so a camera moving on wall-clock time between frames made
+  Leon jitter on screen. Locked to frames, it stays in step at any emulation speed (slow-motion,
+  turbo) and catches up after a missed frame.
 - **Map and menus:** `SetActiveCamera` (`0x65C018`) is patched so the game's "back to gameplay
   camera" call selects the free camera directly. The orbit resumes where it was when a menu closes.
 - **Cutscenes and doors:** if the pointer moves to another camera (cutscene, event), the tool
@@ -44,6 +49,7 @@ its clean-up, `python tools/restore_game.py` does the same.
 | `0xB63430` | f32×3 | Leon's position |
 | `0xB63474` | f32 | Leon's facing, radians |
 | `0x738EAC` | u32 | non-zero while the map screen, Start menu or shop is open |
+| `0x736370` | u32 | frame counter, +1 per game frame (60/s) since boot |
 
 | Code | Patch |
 |---|---|
